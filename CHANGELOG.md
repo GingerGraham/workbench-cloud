@@ -4,6 +4,8 @@ All notable changes to `workbench-cloud` are documented here.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-29
+
 ### Changed
 
 - **`wb tools install aws` and `wb tools install azure` on a Mac without Homebrew now say how to get it.**
