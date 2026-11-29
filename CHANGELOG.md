@@ -4,6 +4,13 @@ All notable changes to `workbench-cloud` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **`wb tools install aws` and `wb tools install azure` on a Mac without Homebrew now say how to get it.**
+  The stop used to read only "Homebrew required on macOS". On a host that has
+  workbench-distro it now names `wb tools install brew`; anywhere else it links
+  https://brew.sh.
+
 ## [1.2.0] - 2026-11-25
 
 ### Changed
