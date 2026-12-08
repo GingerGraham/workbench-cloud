@@ -4,6 +4,12 @@ All notable changes to `workbench-cloud` are documented here.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-08
+
+### Changed
+
+- Updating documentation
+
 ## [1.2.1] - 2026-11-29
 
 ### Changed
