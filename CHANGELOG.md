@@ -4,6 +4,8 @@ All notable changes to `workbench-cloud` are documented here.
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-16
+
 ### Fixed
 
 - **`aws-emulator-list` no longer sometimes misses a container's port or wrongly clears its tracking files.**
