@@ -93,7 +93,7 @@ run_arch() {
 }
 
 out="$(run_arch "")"; rc=$?
-if [[ ${rc} -ne 0 && ! -s "${WORK}/calls" ]] && printf '%s' "${out}" | grep -q 'yay -S azure-cli'; then
+if [[ ${rc} -ne 0 && ! -s "${WORK}/calls" ]] && grep -q 'yay -S azure-cli' <<< "${out}"; then
     ok "without WORKBENCH_ALLOW_AUR: returns 1, runs nothing, prints 'yay -S azure-cli'"
 else
     fail "without WORKBENCH_ALLOW_AUR: rc=${rc}, calls='$(cat "${WORK}/calls")', output: ${out}"
