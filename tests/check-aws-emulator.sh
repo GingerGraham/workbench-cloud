@@ -366,7 +366,7 @@ pkg_world; rmstub aws-emulator; mkstub dnf 'exit 0'
 out="$(install_pkg rhel x86_64)"; calls="$(cat "${CALLS}")"
 expect_has "package: fresh rhel install downloads the versioned rpm" "${calls}" "download ${B}/aws-emulator-1.0.598-1-x86_64.rpm"
 expect_has "package: ... and its .sig" "${calls}" "download ${B}/aws-emulator-1.0.598-1-x86_64.rpm.sig"
-if printf '%s\n' "${calls}" | grep -Eq '^dnf install\|-y\|/[^|]*/aws-emulator-1\.0\.598-1-x86_64\.rpm\|$'; then
+if grep -Eq '^dnf install\|-y\|/[^|]*/aws-emulator-1\.0\.598-1-x86_64\.rpm\|$' <<< "${calls}"; then
     ok "package: dnf is given -y and an absolute local path (not a URL)"
 else
     fail "package: dnf call wrong: $(printf '%s\n' "${calls}" | grep '^dnf' || echo none)"
@@ -384,7 +384,7 @@ expect_has   "package: fresh install exit status 0" "${out}" "rc=0"
 
 pkg_world; rmstub aws-emulator; rmstub dnf; mkstub yum 'exit 0'
 out="$(install_pkg rhel aarch64)"; calls="$(cat "${CALLS}")"
-if printf '%s\n' "${calls}" | grep -Eq '^yum install\|-y\|/[^|]*/aws-emulator-1\.0\.598-1-aarch64\.rpm\|$'; then
+if grep -Eq '^yum install\|-y\|/[^|]*/aws-emulator-1\.0\.598-1-aarch64\.rpm\|$' <<< "${calls}"; then
     ok "package: yum is used when there is no dnf (aarch64 rpm)"
 else
     fail "package: yum call wrong: ${calls}"
@@ -392,7 +392,7 @@ fi
 
 pkg_world; rmstub aws-emulator; rmstub dnf; mkstub apt-get 'exit 0'
 out="$(install_pkg debian x86_64)"; calls="$(cat "${CALLS}")"
-if printf '%s\n' "${calls}" | grep -Eq '^apt-get install\|-y\|/[^|]*/aws-emulator_1\.0\.598-1_amd64\.deb\|$'; then
+if grep -Eq '^apt-get install\|-y\|/[^|]*/aws-emulator_1\.0\.598-1_amd64\.deb\|$' <<< "${calls}"; then
     ok "package: apt-get installs the absolute path of the amd64 deb on debian"
 else
     fail "package: apt-get call wrong: ${calls}"

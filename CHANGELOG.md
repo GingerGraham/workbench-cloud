@@ -4,6 +4,14 @@ All notable changes to `workbench-cloud` are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`aws-emulator-list` no longer sometimes misses a container's port or wrongly clears its tracking files.**
+  The check for whether a port belonged to a running container could fail at
+  random on a slow or busy machine in a shell with `pipefail` set, so a live container could be listed as
+  `foreground/other`, and its pid and bind files removed. It now reads the port
+  list directly instead of piping it, so the answer no longer depends on timing.
+
 ## [1.2.2] - 2026-12-08
 
 ### Changed

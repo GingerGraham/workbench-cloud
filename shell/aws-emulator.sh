@@ -675,7 +675,7 @@ aws-emulator-list() {
         for port in $(command find "${state}" -maxdepth 1 \( -name '*.pid' -o -name '*.bind' \) 2>/dev/null | sed -n 's#.*/\([0-9][0-9]*\)\.[a-z]*$#\1#p' | sort -n -u); do
             epid="$(_awsemu_pid_of "${port}")"
             if [ -z "${epid}" ] \
-                && ! printf '%s\n' "${container_ports}" | grep -qx "${port}" \
+                && ! grep -qx "${port}" <<< "${container_ports}" \
                 && [ ! -f "$(_awsemu_instance_dir "${port}")/config" ]; then
                 rm -f "${state}/${port}.pid" "${state}/${port}.bind"
             fi
@@ -688,7 +688,7 @@ aws-emulator-list() {
         [ -f "${state}/${port}.bind" ] && bind="$(command cat "${state}/${port}.bind" 2>/dev/null)"
         if [ -n "${epid}" ]; then
             route="package"; mode="detached"
-        elif printf '%s\n' "${container_ports}" | grep -qx "${port}"; then
+        elif grep -qx "${port}" <<< "${container_ports}"; then
             route="container"; mode="container"
         else
             route="-"; mode="foreground/other"
